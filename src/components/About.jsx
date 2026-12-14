@@ -19,14 +19,14 @@ export default function About() {
           <div className="absolute -inset-3 rotate-6 rounded-3xl border border-gold/30" />
 
           <div className="relative overflow-hidden rounded-3xl border border-gold/20 bg-card p-8 text-center">
-            <img
-              src="/images/profile.svg"
-              alt="Jasim Ali profile"
-              width="320"
-              height="320"
-              loading="lazy"
-              className="mx-auto w-56 rounded-2xl"
-            />
+           <img
+  src="/images/jasim-profile.jpg"
+  alt="Jasim Ali - WEB FORIA Web Developer"
+  width="320"
+  height="320"
+  loading="lazy"
+  className="mx-auto w-64 rounded-3xl border border-gold/30 object-cover aspect-square md:w-full"
+/>
 
             <h3 className="mt-6 font-display text-2xl font-bold text-white">
               Jasim Ali
