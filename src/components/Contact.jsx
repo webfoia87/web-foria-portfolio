@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { Github, Linkedin, Mail, MessageCircle } from 'lucide-react'
+import { profile } from '../data/profile'
+const { github, linkedin, email } = profile.links
+const short = u => u.replace(/^https?:\/\/(www\.)?/, '')
 const empty = { name:'', email:'', subject:'', message:'' }
 export default function Contact() {
   const [f, setF] = useState(empty); const [err, setErr] = useState({}); const [ok, setOk] = useState(false)
@@ -27,9 +30,9 @@ export default function Contact() {
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
         <div className="reveal"><h2 className="font-display text-3xl font-bold sm:text-4xl">Let's Work Together</h2>
           <ul className="mt-8 space-y-4 text-slate-300">
-            <li><a className="flex items-center gap-3 hover:text-gold" href="mailto:your@email.com"><Mail className="text-gold" />your@email.com (placeholder)</a></li>
-            <li><a className="flex items-center gap-3 hover:text-gold" href="https://github.com/your-username"><Github className="text-gold" />github.com/your-username</a></li>
-            <li><a className="flex items-center gap-3 hover:text-gold" href="https://linkedin.com/in/your-profile"><Linkedin className="text-gold" />linkedin.com/in/your-profile</a></li>
+            {email && <li><a className="flex items-center gap-3 hover:text-gold" href={`mailto:${email}`}><Mail className="text-gold" />{email}</a></li>}
+            {github && <li><a className="flex items-center gap-3 hover:text-gold" href={github}><Github className="text-gold" />{short(github)}</a></li>}
+            {linkedin && <li><a className="flex items-center gap-3 hover:text-gold" href={linkedin}><Linkedin className="text-gold" />{short(linkedin)}</a></li>}
             <li><a className="flex items-center gap-3 hover:text-gold" href="https://wa.me/00000000000"><MessageCircle className="text-gold" />WhatsApp (placeholder number)</a></li>
           </ul></div>
         <form onSubmit={submit} noValidate className="reveal space-y-4 rounded-2xl border border-white/10 bg-card p-6">
