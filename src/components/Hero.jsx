@@ -12,6 +12,9 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden bg-gradient-to-br from-ink via-navy to-ink px-5 pb-16 pt-28"
     >
+      {/* Floating bubbles animation */}
+      <FloatingBubbles />
+
       {/* Background glow */}
       <div aria-hidden className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-gold/10 blur-[120px] animate-pulse" />
       <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-blue-500/10 blur-[120px]" />
