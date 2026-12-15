@@ -1,6 +1,7 @@
 // Edit image paths and URLs here. Placeholders are clearly marked; replace with real links after deployment.
 export const projects = [
- { id:'business', title:'WebNova Business Agency', desktop:'/images/business-desktop.svg', mobile:'/images/business-mobile.svg',
+ { id:'business', title:'WebNova Business Agency',desktop:'/images/business-desktop.jpeg',
+mobile:'/images/business-mobile.jpeg',
   live:'#live-demo-placeholder', github:'#github-placeholder', tech:['HTML5','CSS3','JavaScript','Tailwind CSS'],
   short:'A modern and responsive business website designed for a digital agency to showcase its services, company profile, portfolio and contact information.',
   features:['Home','About Us','Services','Our Projects','Testimonials','Contact Us','Professional navigation','Responsive layout','Contact form UI'] },
