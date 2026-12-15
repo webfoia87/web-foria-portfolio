@@ -1,4 +1,4 @@
-
+import FloatingBubbles from './FloatingBubbles'
 import { Github, Mail, ArrowDown, Sparkles, Code2 } from 'lucide-react'
 
 export const socials = [
