@@ -1,9 +1,10 @@
 
+
 import { useState } from 'react'
 import { projects } from '../data/projects'
 import ProjectCard from './ProjectCard'
 import ProjectModal from './ProjectModal'
-import { Sparkles, ArrowDown } from 'lucide-react'
+import { Sparkles, ArrowDown, Code2 } from 'lucide-react'
 
 export default function Projects() {
   const [sel, setSel] = useState(null)
@@ -13,53 +14,67 @@ export default function Projects() {
       id="projects"
       className="relative overflow-hidden bg-ink px-5 py-28"
     >
-      {/* Background effects */}
-      <div className="absolute -right-40 top-20 h-96 w-96 rounded-full bg-gold/5 blur-3xl" />
-      <div className="absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-blue-500/5 blur-3xl" />
+      {/* Background Effects */}
+      <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-gold/5 blur-[100px]" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-gold/5 blur-[100px]" />
 
       <div className="relative mx-auto max-w-6xl">
 
         {/* Section Heading */}
         <div className="reveal mb-16 text-center">
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-4 py-2 text-sm font-semibold text-gold">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-5 py-2 text-xs font-bold tracking-[0.2em] text-gold">
             <Sparkles size={15} />
             MY CREATIVE WORK
           </span>
 
-          <h2 className="mt-5 font-display text-4xl font-bold sm:text-5xl">
-            Featured <span className="text-gold">Projects</span>
+          <h2 className="mt-6 font-display text-4xl font-bold text-white sm:text-5xl">
+            Featured <span className="text-gold drop-shadow-[0_0_15px_rgba(212,175,55,0.25)]">Projects</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-slate-400">
+          <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-gold" />
+
+          <p className="mx-auto mt-6 max-w-2xl leading-7 text-slate-400">
             Explore my selected web development projects,
             where creativity meets modern technology.
             Each project reflects my focus on clean design
             and user-friendly experiences.
           </p>
 
-          <div className="mx-auto mt-8 h-1 w-20 rounded-full bg-gold" />
         </div>
 
         {/* Project Count */}
-        <div className="reveal mb-8 flex items-center justify-between border-b border-white/10 pb-5">
-          <div>
-            <h3 className="text-lg font-bold text-white">
-              Selected Work
-            </h3>
-            <p className="mt-1 text-sm text-slate-400">
-              A collection of my recent work
-            </p>
+        <div className="reveal mb-9 flex flex-wrap items-center justify-between gap-4 border-b border-gold/20 pb-6">
+
+          <div className="flex items-center gap-4">
+
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-gold/20 bg-gold/10">
+              <Code2 size={23} className="text-gold" />
+            </div>
+
+            <div>
+              <h3 className="text-lg font-bold text-white">
+                Selected Work
+              </h3>
+
+              <p className="mt-1 text-sm text-slate-400">
+                A collection of my web development work
+              </p>
+            </div>
+
           </div>
 
-          <span className="rounded-full border border-gold/30 bg-gold/5 px-4 py-2 text-sm font-semibold text-gold">
+          <span className="rounded-full border border-gold/30 bg-gold/5 px-5 py-2 text-sm font-bold text-gold shadow-lg shadow-gold/5">
             {String(projects.length).padStart(2, '0')} Projects
           </span>
+
         </div>
 
         {/* Projects Grid */}
         {projects.length > 0 ? (
+
           <div className="reveal grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
             {projects.map(p => (
               <ProjectCard
                 key={p.id}
@@ -67,30 +82,48 @@ export default function Projects() {
                 onOpen={setSel}
               />
             ))}
+
           </div>
+
         ) : (
-          <div className="rounded-2xl border border-white/10 bg-card p-12 text-center">
-            <h3 className="text-xl font-bold text-white">
+
+          <div className="rounded-3xl border border-gold/20 bg-card p-12 text-center shadow-xl shadow-black/20">
+
+            <Code2 size={42} className="mx-auto text-gold" />
+
+            <h3 className="mt-5 text-xl font-bold text-white">
               Projects Coming Soon
             </h3>
+
             <p className="mt-3 text-slate-400">
               New projects are currently being developed.
             </p>
+
           </div>
+
         )}
 
-        {/* Bottom Text */}
-        <div className="reveal mt-16 text-center">
+        {/* Bottom Contact CTA */}
+        <div className="reveal mt-20 text-center">
+
+          <div className="mx-auto mb-6 h-px max-w-xs bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+
           <p className="text-sm text-slate-400">
             Interested in working together?
           </p>
+
           <a
             href="#contact"
-            className="mt-4 inline-flex items-center gap-2 font-semibold text-gold transition hover:gap-4"
+            className="group mt-5 inline-flex items-center gap-3 rounded-full border border-gold/30 bg-gold/5 px-7 py-3.5 font-semibold text-gold transition duration-300 hover:border-gold hover:bg-gold hover:text-black hover:shadow-xl hover:shadow-gold/10"
           >
             Let's discuss your project
-            <ArrowDown size={17} />
+
+            <ArrowDown
+              size={18}
+              className="transition-transform duration-300 group-hover:translate-y-1"
+            />
           </a>
+
         </div>
 
       </div>
@@ -102,6 +135,7 @@ export default function Projects() {
           onClose={() => setSel(null)}
         />
       )}
+
     </section>
   )
 }
