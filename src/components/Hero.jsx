@@ -75,21 +75,24 @@ export default function Hero() {
             WELCOME TO WEB FORIA
           </div>
 
+          {/* Client-Focused Headline */}
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.12] tracking-tight text-white">
-            <span className="whitespace-nowrap">Hi, I'm</span>
+            Websites That Help
 
             <span className="mt-2 block bg-gradient-to-r from-gold via-yellow-100 to-gold bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(212,175,55,0.25)]">
-              Jasim Ali.
+              Your Business
             </span>
 
             <span className="mt-2 block text-white">
-              Web Developer.
+              Stand Out.
             </span>
           </h1>
 
           <p className="mt-7 max-w-lg text-base leading-8 text-white/80 sm:text-lg">
-            I build fast, responsive websites that help small businesses
-            create a professional online presence and reach more customers.
+            I'm Jasim Ali, a Web Developer at WEB FORIA. I create
+            modern, fast and mobile-friendly websites that help
+            businesses build trust, showcase their services and
+            connect with more customers.
           </p>
 
           {/* Buttons */}
