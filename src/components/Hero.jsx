@@ -96,14 +96,14 @@ export default function Hero() {
         </div>
 
         {/* Right Code Card */}
-        <div className="reveal relative z-10 mx-auto w-full max-w-md">
+        <div className="reveal relative z-10 mx-auto w-full max-w-md [perspective:1200px]">
 
           <div
             aria-hidden="true"
             className="absolute -inset-5 rounded-[2rem] bg-gradient-to-r from-gold/15 via-transparent to-gold/10 blur-2xl"
           />
 
-          <div className="relative overflow-hidden rounded-3xl border border-gold/25 bg-[#111111]/95 shadow-[0_0_50px_rgba(212,175,55,0.12)] backdrop-blur-xl transition duration-500 hover:border-gold/50">
+          <div className="relative overflow-hidden rounded-3xl border border-gold/25 bg-[#111111]/95 shadow-[0_0_50px_rgba(212,175,55,0.12)] backdrop-blur-xl [transform:rotate(1.5deg)] transition-all duration-500 ease-out hover:[transform:rotate(0deg)] hover:border-gold/50 hover:shadow-[0_0_60px_rgba(212,175,55,0.18)]">
 
             {/* Card Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
