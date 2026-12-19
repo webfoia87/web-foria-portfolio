@@ -11,7 +11,8 @@ import {
   MessageCircle,
   Palette,
   Code2,
-  Rocket
+  Rocket,
+  ChevronDown
 } from 'lucide-react'
 
 import Navbar from './components/Navbar'
@@ -105,6 +106,39 @@ const processSteps = [
     title: 'Launch',
     description:
       'I check the website across screen sizes, make final adjustments and prepare it for publishing.'
+  }
+]
+
+const faqs = [
+  {
+    question: 'How long does it take to build a website?',
+    answer:
+      'The timeline depends on the size and features of the project. A simple website may take a few days, while a larger website can take longer. We can discuss the timeline before starting.'
+  },
+  {
+    question: 'Do you provide revisions?',
+    answer:
+      'Yes. Revision requirements can be discussed before the project starts so that expectations and the agreed scope are clear.'
+  },
+  {
+    question: 'How much does a website cost?',
+    answer:
+      'The price depends on the design, number of pages and functionality required. Contact me with your project details to discuss a suitable quote.'
+  },
+  {
+    question: 'Will my website work on mobile devices?',
+    answer:
+      'I build responsive layouts designed to adapt to mobile phones, tablets and desktop screens.'
+  },
+  {
+    question: 'Do you provide website maintenance?',
+    answer:
+      'Maintenance and future updates can be discussed according to your requirements and the scope of the project.'
+  },
+  {
+    question: 'How can I get started?',
+    answer:
+      'Simply use the contact section to tell me about your idea, your business and the type of website you need. We can discuss the next steps.'
   }
 ]
 
@@ -319,6 +353,88 @@ function Process() {
   )
 }
 
+function FAQ() {
+  return (
+    <section
+      id="faq"
+      className="relative overflow-hidden bg-ink px-5 py-24 sm:py-28"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-gold/10 blur-[120px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-4xl">
+
+        <div className="reveal mx-auto mb-14 max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-bold tracking-[0.2em] text-gold sm:text-sm">
+            <span className="h-2 w-2 rounded-full bg-gold" />
+            FAQ
+          </span>
+
+          <h2 className="mt-6 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+            Frequently Asked
+            <span className="block text-gold">Questions</span>
+          </h2>
+
+          <p className="mt-5 text-sm leading-7 text-neutral-300 sm:text-base">
+            Have questions about working together? Here are some
+            helpful answers to get you started.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {faqs.map((faq, index) => (
+            <details
+              key={faq.question}
+              className="reveal group rounded-2xl border border-white/10 bg-card transition-all duration-300 open:border-gold/40 open:shadow-[0_8px_30px_rgba(212,175,55,0.06)]"
+              style={{ transitionDelay: `${index * 70}ms` }}
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
+                <span className="text-sm font-bold leading-6 text-white transition-colors group-hover:text-gold sm:text-base">
+                  {faq.question}
+                </span>
+
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-gold transition-all duration-300 group-open:rotate-180 group-open:bg-gold group-open:text-black">
+                  <ChevronDown size={19} />
+                </span>
+              </summary>
+
+              <div className="px-5 pb-6 sm:px-6">
+                <div className="mb-4 h-px bg-white/10" />
+
+                <p className="text-sm leading-7 text-neutral-300 sm:text-base">
+                  {faq.answer}
+                </p>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <div className="reveal mt-12 rounded-2xl border border-gold/20 bg-card p-7 text-center sm:p-10">
+          <h3 className="text-xl font-bold text-white sm:text-2xl">
+            Still Have Questions?
+          </h3>
+
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-7 text-neutral-300">
+            Feel free to contact me. Let's discuss your website
+            project and find the right solution.
+          </p>
+
+          <a
+            href="#contact"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-1 hover:bg-gold2"
+          >
+            Contact Me
+            <ArrowUpRight size={18} />
+          </a>
+        </div>
+
+      </div>
+    </section>
+  )
+}
+
 export default function App() {
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal')
@@ -351,6 +467,7 @@ export default function App() {
         <Process />
         <Skills />
         <Projects />
+        <FAQ />
         <Contact />
       </main>
 
@@ -358,3 +475,6 @@ export default function App() {
     </>
   )
 }
+
+
+ 
