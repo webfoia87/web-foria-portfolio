@@ -21,10 +21,10 @@ export default function About() {
       id="about"
       className="relative mx-auto max-w-6xl px-5 py-28"
     >
-      <div className="reveal grid items-center gap-16 md:grid-cols-[0.9fr_1.3fr]">
+      <div className="reveal grid items-start gap-12 md:grid-cols-[0.9fr_1.3fr] md:gap-16">
 
         {/* Profile Card */}
-        <div className="relative mx-auto w-full max-w-sm">
+        <div className="relative mx-auto w-full max-w-sm md:mt-0">
 
           <div className="absolute -inset-3 rotate-6 rounded-3xl border border-gold/30 transition duration-500 hover:rotate-3" />
 
@@ -57,7 +57,7 @@ export default function About() {
 
             <div className="mx-auto mt-5 h-px w-20 bg-gradient-to-r from-transparent via-gold to-transparent" />
 
-            <div className="mt-5 flex items-center justify-center gap-2 text-sm text-slate-400">
+            <div className="mt-5 flex items-center justify-center gap-2 text-sm text-slate-300">
               <Code2 size={18} className="text-gold" />
               WEB FORIA
             </div>
@@ -66,7 +66,7 @@ export default function About() {
         </div>
 
         {/* About Content */}
-        <div>
+        <div className="min-w-0 md:pt-1">
 
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/5 px-4 py-2">
             <Sparkles size={15} className="text-gold" />
@@ -125,7 +125,7 @@ export default function About() {
                 My Approach
               </h3>
 
-              <p className="mt-3 text-sm leading-6 text-slate-400">
+              <p className="mt-3 text-sm leading-6 text-slate-300">
                 Understanding client needs and building
                 clean, responsive digital solutions.
               </p>
@@ -142,7 +142,7 @@ export default function About() {
                 My Goals
               </h3>
 
-              <p className="mt-3 text-sm leading-6 text-slate-400">
+              <p className="mt-3 text-sm leading-6 text-slate-300">
                 Continuously learning and creating
                 meaningful digital experiences.
               </p>
@@ -154,7 +154,7 @@ export default function About() {
           {/* Contact Button */}
           <a
             href="#contact"
-            className="group mt-9 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 font-bold text-black shadow-lg shadow-gold/10 transition duration-300 hover:-translate-y-1 hover:bg-gold2 hover:shadow-gold/25"
+            className="group mt-9 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 font-bold text-black shadow-lg shadow-gold/10 transition duration-300 hover:-translate-y-1 hover:bg-gold2 hover:shadow-gold/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
             Let's Work Together
             <Laptop
@@ -168,4 +168,3 @@ export default function About() {
     </section>
   )
 }
-
