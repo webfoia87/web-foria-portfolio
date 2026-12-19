@@ -1,6 +1,12 @@
 
 import FloatingBubbles from './FloatingBubbles'
-import { Github, Mail, ArrowDown, Sparkles, Code2 } from 'lucide-react'
+import {
+  Github,
+  Mail,
+  ArrowDown,
+  Sparkles,
+  Code2
+} from 'lucide-react'
 
 export const socials = [
   [Github, 'GitHub', 'https://github.com/webfoia87'],
@@ -14,7 +20,10 @@ export default function Hero() {
       className="relative isolate flex min-h-screen items-center overflow-hidden bg-gradient-to-br from-ink via-navy to-ink px-5 pb-16 pt-28"
     >
       {/* Background Effects */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        aria-hidden="true"
+      >
         <FloatingBubbles />
 
         <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-gold/10 blur-[120px]" />
@@ -34,6 +43,32 @@ export default function Hero() {
 
         {/* Left Content */}
         <div className="reveal relative z-20">
+
+          {/* Profile Chip */}
+          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-gold/30 bg-card/80 py-2 pl-2 pr-5 shadow-lg shadow-gold/5 backdrop-blur-md">
+
+            <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-gold shadow-md shadow-gold/20">
+              <img
+                src="/images/jasim-profile.jpg"
+                alt="Jasim Ali"
+                width="48"
+                height="48"
+                className="h-full w-full object-cover"
+                loading="eager"
+              />
+            </div>
+
+            <div>
+              <p className="text-sm font-bold text-white">
+                Jasim Ali
+              </p>
+              <p className="text-xs font-medium text-gold">
+                WEB FORIA · Web Developer
+              </p>
+            </div>
+
+            <Sparkles size={17} className="ml-1 text-gold" />
+          </div>
 
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-sm font-semibold text-gold shadow-[0_0_25px_rgba(212,175,55,0.10)]">
             <Sparkles size={16} />
@@ -65,7 +100,10 @@ export default function Hero() {
               className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold to-yellow-200 px-7 py-3.5 font-bold text-ink shadow-[0_0_25px_rgba(212,175,55,0.25)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_35px_rgba(212,175,55,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               View My Projects
-              <ArrowDown size={18} className="transition-transform group-hover:translate-y-1" />
+              <ArrowDown
+                size={18}
+                className="transition-transform group-hover:translate-y-1"
+              />
             </a>
 
             <a
