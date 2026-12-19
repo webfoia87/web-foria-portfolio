@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { Mail, MessageCircle, Send } from 'lucide-react'
 
@@ -30,13 +31,13 @@ export default function Contact() {
   const fld = (k, label, el = 'input') => {
     const C = el
     return (
-      <label className="block text-sm">
+      <label className="block text-sm text-white">
         {label}
         <C
           name={k}
           value={f[k]}
           onChange={e => setF({ ...f, [k]: e.target.value })}
-          className="mt-1 w-full rounded-lg border border-white/15 bg-ink px-4 py-3 outline-none focus:border-gold"
+          className="mt-2 w-full rounded-xl border border-white/15 bg-ink px-4 py-3 text-white outline-none transition focus:border-gold"
           rows={el === 'textarea' ? 5 : undefined}
         />
         {err[k] && <span className="text-xs text-red-400">{err[k]}</span>}
@@ -49,11 +50,11 @@ export default function Contact() {
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
 
         <div className="reveal">
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
             Let's Work Together
           </h2>
 
-          <p className="mt-4 text-slate-300">
+          <p className="mt-4 text-white/70">
             Have a project in mind? Feel free to contact me.
           </p>
 
@@ -61,7 +62,7 @@ export default function Contact() {
 
             <a
               href="mailto:webvyra87@gmail.com"
-              className="flex items-center gap-3 text-slate-300 transition hover:text-gold"
+              className="flex items-center gap-3 text-white/80 transition hover:text-gold"
             >
               <Mail className="text-gold" />
               <span>webvyra87@gmail.com</span>
@@ -71,10 +72,11 @@ export default function Contact() {
               href="https://wa.me/923125052877"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 text-slate-300 transition hover:text-gold"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-5 py-3 font-semibold text-gold transition hover:bg-gold hover:text-black"
             >
-              <MessageCircle className="text-gold" />
-              <span>WhatsApp: +92 312 5052877</span>
+              <MessageCircle size={19} />
+              Chat on WhatsApp
+              <Send size={15} />
             </a>
 
           </div>
@@ -90,7 +92,10 @@ export default function Contact() {
           {fld('subject', 'Subject')}
           {fld('message', 'Message', 'textarea')}
 
-          <button className="flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-ink hover:bg-gold2">
+          <button
+            type="submit"
+            className="flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-black transition hover:bg-gold2"
+          >
             <Send size={18} />
             Send Message
           </button>
