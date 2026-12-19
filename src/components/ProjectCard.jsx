@@ -3,23 +3,20 @@
 import { ExternalLink, Github, ArrowUpRight, Eye } from 'lucide-react'
 
 export default function ProjectCard({ p, onOpen }) {
+  const hasLive = p.live && p.live !== '#' && !p.live.includes('placeholder')
+  const hasGithub = p.github && p.github !== '#' && !p.github.includes('placeholder')
+
   return (
-    <article className="reveal group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-card transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 hover:shadow-[0_20px_60px_rgba(212,175,55,0.12)]">
+    <article className="reveal group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-card transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 hover:shadow-[0_20px_60px_rgba(212,175,55,0.12)]">
 
       {/* Project Preview */}
       <div className="relative overflow-hidden bg-[#101010] p-4 sm:p-5">
 
-        {/* Browser Header */}
-        <div className="mb-4 flex items-center justify-between">
-          <div className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-            <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
-          </div>
-
-          <span className="text-[10px] font-medium tracking-widest text-white/30">
-            PROJECT PREVIEW
-          </span>
+        {/* Browser Dots */}
+        <div className="mb-4 flex gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
         </div>
 
         {/* Desktop Image */}
@@ -28,6 +25,8 @@ export default function ProjectCard({ p, onOpen }) {
             src={p.desktop}
             alt={`${p.title} desktop website preview`}
             loading="lazy"
+            width="1200"
+            height="675"
             className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </div>
@@ -39,6 +38,8 @@ export default function ProjectCard({ p, onOpen }) {
               src={p.mobile}
               alt={`${p.title} mobile website preview`}
               loading="lazy"
+              width="400"
+              height="800"
               className="w-full"
             />
           </div>
@@ -73,13 +74,13 @@ export default function ProjectCard({ p, onOpen }) {
         </div>
 
         {/* Description */}
-        <p className="mt-3 flex-1 text-sm leading-7 text-white/55">
+        <p className="mt-3 min-h-[84px] flex-1 text-sm leading-7 text-white/80">
           {p.short}
         </p>
 
         {/* Technologies */}
         <div className="mt-5">
-          <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/35">
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-white/70">
             Technologies Used
           </p>
 
@@ -87,7 +88,7 @@ export default function ProjectCard({ p, onOpen }) {
             {p.tech.map((t) => (
               <span
                 key={t}
-                className="rounded-full border border-gold/20 bg-gold/5 px-3 py-1.5 text-[11px] font-semibold text-gold transition-colors duration-300 hover:border-gold/50 hover:bg-gold/10"
+                className="rounded-full border border-gold/20 bg-gold/5 px-3 py-2 text-xs font-semibold text-gold transition-colors duration-300 hover:border-gold/50 hover:bg-gold/10"
               >
                 {t}
               </span>
@@ -96,34 +97,38 @@ export default function ProjectCard({ p, onOpen }) {
         </div>
 
         {/* Action Buttons */}
-        <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-5">
+        <div className="mt-auto flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-5">
 
-          <a
-            href={p.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2.5 text-xs font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold2 hover:shadow-lg hover:shadow-gold/20"
-          >
-            <ExternalLink size={14} />
-            Live Demo
-          </a>
+          {hasLive && (
+            <a
+              href={p.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-3 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold2 hover:shadow-lg hover:shadow-gold/20"
+            >
+              <ExternalLink size={15} />
+              Live Demo
+            </a>
+          )}
 
-          <a
-            href={p.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-xs font-semibold text-white/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:text-gold"
-          >
-            <Github size={14} />
-            Source Code
-          </a>
+          {hasGithub && (
+            <a
+              href={p.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-3 text-sm font-semibold text-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+            >
+              <Github size={15} />
+              Source Code
+            </a>
+          )}
 
           <button
             onClick={() => onOpen(p)}
-            className="inline-flex items-center gap-1 rounded-full px-3 py-2.5 text-xs font-semibold text-gold/80 transition-all duration-300 hover:bg-gold/10 hover:text-gold"
+            className="inline-flex items-center gap-1 rounded-full px-3 py-3 text-sm font-semibold text-gold transition-all duration-300 hover:bg-gold/10"
           >
             Details
-            <ArrowUpRight size={14} />
+            <ArrowUpRight size={15} />
           </button>
 
         </div>
@@ -131,3 +136,4 @@ export default function ProjectCard({ p, onOpen }) {
     </article>
   )
 }
+
