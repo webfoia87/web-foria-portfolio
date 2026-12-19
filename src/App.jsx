@@ -1,4 +1,5 @@
 
+
 import { useEffect } from 'react'
 import {
   BriefcaseBusiness,
@@ -6,7 +7,11 @@ import {
   ShoppingBag,
   RefreshCw,
   CheckCircle2,
-  ArrowUpRight
+  ArrowUpRight,
+  MessageCircle,
+  Palette,
+  Code2,
+  Rocket
 } from 'lucide-react'
 
 import Navbar from './components/Navbar'
@@ -49,7 +54,7 @@ const services = [
     icon: ShoppingBag,
     title: 'E-commerce Websites',
     description:
-      'Online store interfaces where customers can explore products, view details and experience a smooth shopping journey.',
+      'Online store interfaces where customers can explore products, view details and enjoy a smooth shopping experience.',
     features: [
       'Product listing layouts',
       'Product detail pages',
@@ -72,13 +77,43 @@ const services = [
   }
 ]
 
+const processSteps = [
+  {
+    number: '01',
+    icon: MessageCircle,
+    title: 'Discussion',
+    description:
+      'First, I understand your business, goals, requirements and the type of website you need.'
+  },
+  {
+    number: '02',
+    icon: Palette,
+    title: 'Design',
+    description:
+      'I plan the website layout, colors and visual style to create a clear and professional experience.'
+  },
+  {
+    number: '03',
+    icon: Code2,
+    title: 'Development',
+    description:
+      'I turn the approved design into a responsive website with organized content and functionality.'
+  },
+  {
+    number: '04',
+    icon: Rocket,
+    title: 'Launch',
+    description:
+      'I check the website across screen sizes, make final adjustments and prepare it for publishing.'
+  }
+]
+
 function Services() {
   return (
     <section
       id="services"
       className="relative overflow-hidden bg-ink px-5 py-24 sm:py-28"
     >
-      {/* Background decoration */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-gold/10 blur-[120px]"
@@ -86,9 +121,7 @@ function Services() {
 
       <div className="relative z-10 mx-auto max-w-6xl">
 
-        {/* Section heading */}
         <div className="reveal mx-auto mb-16 max-w-2xl text-center">
-
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-bold tracking-[0.2em] text-gold sm:text-sm">
             <span className="h-2 w-2 rounded-full bg-gold" />
             WHAT I OFFER
@@ -107,9 +140,7 @@ function Services() {
           </p>
         </div>
 
-        {/* Service cards */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
           {services.map((service, index) => {
             const Icon = service.icon
 
@@ -119,14 +150,12 @@ function Services() {
                 className="reveal group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-card p-6 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50 hover:shadow-[0_15px_45px_rgba(212,175,55,0.10)]"
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                {/* Card glow */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-gold/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
                 />
 
                 <div className="relative z-10 flex items-center justify-between">
-
                   <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-gold/25 bg-gold/10 text-gold transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-black">
                     <Icon size={26} strokeWidth={1.7} />
                   </div>
@@ -171,14 +200,11 @@ function Services() {
                     className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                   />
                 </a>
-
               </article>
             )
           })}
-
         </div>
 
-        {/* Bottom CTA */}
         <div className="reveal mt-14 text-center">
           <p className="text-sm text-neutral-300 sm:text-base">
             Have a project in mind? Let's discuss your ideas.
@@ -186,9 +212,104 @@ function Services() {
 
           <a
             href="#contact"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-1 hover:bg-gold2 hover:shadow-[0_8px_30px_rgba(212,175,55,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-1 hover:bg-gold2 hover:shadow-[0_8px_30px_rgba(212,175,55,0.2)]"
           >
             Discuss Your Project
+            <ArrowUpRight size={18} />
+          </a>
+        </div>
+
+      </div>
+    </section>
+  )
+}
+
+function Process() {
+  return (
+    <section
+      id="process"
+      className="relative overflow-hidden bg-[#101010] px-5 py-24 sm:py-28"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-20 h-80 w-80 rounded-full bg-gold/10 blur-[120px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+
+        <div className="reveal mx-auto mb-16 max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-bold tracking-[0.2em] text-gold sm:text-sm">
+            <span className="h-2 w-2 rounded-full bg-gold" />
+            HOW I WORK
+          </span>
+
+          <h2 className="mt-6 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+            From Idea to
+            <span className="block text-gold">Launch</span>
+          </h2>
+
+          <p className="mt-5 text-sm leading-7 text-neutral-300 sm:text-base">
+            A simple and organized process to turn your website
+            idea into a professional digital experience.
+          </p>
+        </div>
+
+        <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[12%] right-[12%] top-10 hidden h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent lg:block"
+          />
+
+          {processSteps.map((step, index) => {
+            const Icon = step.icon
+
+            return (
+              <article
+                key={step.number}
+                className="reveal group relative rounded-2xl border border-white/10 bg-[#171717] p-7 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50 hover:shadow-[0_15px_45px_rgba(212,175,55,0.08)]"
+                style={{ transitionDelay: `${index * 100}ms` }}
+              >
+                <div className="relative z-10 flex items-center justify-between">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-gold/30 bg-[#111111] text-gold transition-all duration-300 group-hover:bg-gold group-hover:text-black">
+                    <Icon size={27} strokeWidth={1.7} />
+                  </div>
+
+                  <span className="font-display text-3xl font-bold text-white/15 transition-colors group-hover:text-gold/60">
+                    {step.number}
+                  </span>
+                </div>
+
+                <h3 className="mt-8 text-xl font-bold text-white">
+                  {step.title}
+                </h3>
+
+                <p className="mt-4 text-sm leading-7 text-neutral-300">
+                  {step.description}
+                </p>
+
+                {index !== processSteps.length - 1 && (
+                  <div className="mt-7 flex items-center gap-2 text-xs font-semibold tracking-wider text-gold/70">
+                    NEXT STEP
+                    <ArrowUpRight size={15} />
+                  </div>
+                )}
+              </article>
+            )
+          })}
+
+        </div>
+
+        <div className="reveal mt-14 text-center">
+          <p className="text-sm text-neutral-300 sm:text-base">
+            Ready to turn your idea into a website?
+          </p>
+
+          <a
+            href="#contact"
+            className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold bg-transparent px-7 py-3.5 text-sm font-bold text-gold transition-all duration-300 hover:bg-gold hover:text-black"
+          >
+            Let's Talk
             <ArrowUpRight size={18} />
           </a>
         </div>
@@ -227,6 +348,7 @@ export default function App() {
         <Hero />
         <About />
         <Services />
+        <Process />
         <Skills />
         <Projects />
         <Contact />
