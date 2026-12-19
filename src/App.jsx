@@ -1,5 +1,4 @@
 
-
 import { useEffect } from 'react'
 import {
   BriefcaseBusiness,
@@ -12,7 +11,8 @@ import {
   Palette,
   Code2,
   Rocket,
-  ChevronDown
+  ChevronDown,
+  Smartphone
 } from 'lucide-react'
 
 import Navbar from './components/Navbar'
@@ -142,6 +142,37 @@ const faqs = [
   }
 ]
 
+const reasons = [
+  {
+    number: '01',
+    icon: Smartphone,
+    title: 'Responsive Design',
+    description:
+      'Websites designed to adapt smoothly to mobile phones, tablets and desktop screens.'
+  },
+  {
+    number: '02',
+    icon: Code2,
+    title: 'Clean Code',
+    description:
+      'Organized and maintainable code to keep website structure clear and manageable.'
+  },
+  {
+    number: '03',
+    icon: Palette,
+    title: 'Modern Design',
+    description:
+      'Clean layouts, thoughtful details and professional visual styling for your brand.'
+  },
+  {
+    number: '04',
+    icon: MessageCircle,
+    title: 'Clear Communication',
+    description:
+      'Direct communication and project updates to keep expectations clear throughout the work.'
+  }
+]
+
 function Services() {
   return (
     <section
@@ -154,7 +185,6 @@ function Services() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl">
-
         <div className="reveal mx-auto mb-16 max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-bold tracking-[0.2em] text-gold sm:text-sm">
             <span className="h-2 w-2 rounded-full bg-gold" />
@@ -252,7 +282,6 @@ function Services() {
             <ArrowUpRight size={18} />
           </a>
         </div>
-
       </div>
     </section>
   )
@@ -270,7 +299,6 @@ function Process() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl">
-
         <div className="reveal mx-auto mb-16 max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-bold tracking-[0.2em] text-gold sm:text-sm">
             <span className="h-2 w-2 rounded-full bg-gold" />
@@ -289,7 +317,6 @@ function Process() {
         </div>
 
         <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-[12%] right-[12%] top-10 hidden h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent lg:block"
@@ -331,7 +358,6 @@ function Process() {
               </article>
             )
           })}
-
         </div>
 
         <div className="reveal mt-14 text-center">
@@ -347,7 +373,71 @@ function Process() {
             <ArrowUpRight size={18} />
           </a>
         </div>
+      </div>
+    </section>
+  )
+}
 
+function WhyChoose() {
+  return (
+    <section
+      id="why-choose-me"
+      className="relative overflow-hidden bg-ink px-5 py-24 sm:py-28"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-gold/10 blur-[120px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="reveal mx-auto mb-16 max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-bold tracking-[0.2em] text-gold sm:text-sm">
+            <span className="h-2 w-2 rounded-full bg-gold" />
+            WHY WORK WITH ME
+          </span>
+
+          <h2 className="mt-6 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+            Why Choose
+            <span className="block text-gold">WEB FORIA?</span>
+          </h2>
+
+          <p className="mt-5 text-sm leading-7 text-neutral-300 sm:text-base">
+            I focus on creating professional websites with thoughtful design,
+            clear structure and a smooth user experience.
+          </p>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {reasons.map((reason, index) => {
+            const Icon = reason.icon
+
+            return (
+              <article
+                key={reason.number}
+                className="reveal group rounded-2xl border border-white/10 bg-card p-7 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50 hover:shadow-[0_15px_45px_rgba(212,175,55,0.08)]"
+                style={{ transitionDelay: `${index * 100}ms` }}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-gold/25 bg-gold/10 text-gold transition-all duration-300 group-hover:bg-gold group-hover:text-black">
+                    <Icon size={25} strokeWidth={1.7} />
+                  </div>
+
+                  <span className="font-display text-2xl font-bold text-white/20 transition-colors group-hover:text-gold/60">
+                    {reason.number}
+                  </span>
+                </div>
+
+                <h3 className="mt-7 text-xl font-bold text-white">
+                  {reason.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-neutral-300">
+                  {reason.description}
+                </p>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
@@ -365,7 +455,6 @@ function FAQ() {
       />
 
       <div className="relative z-10 mx-auto max-w-4xl">
-
         <div className="reveal mx-auto mb-14 max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-bold tracking-[0.2em] text-gold sm:text-sm">
             <span className="h-2 w-2 rounded-full bg-gold" />
@@ -429,7 +518,46 @@ function FAQ() {
             <ArrowUpRight size={18} />
           </a>
         </div>
+      </div>
+    </section>
+  )
+}
 
+function FinalCTA() {
+  return (
+    <section className="relative overflow-hidden bg-[#101010] px-5 py-20 sm:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/10 blur-[120px]"
+      />
+
+      <div className="reveal relative z-10 mx-auto max-w-5xl overflow-hidden rounded-3xl border border-gold/30 bg-card px-6 py-14 text-center shadow-[0_15px_60px_rgba(212,175,55,0.08)] sm:px-12 sm:py-20">
+        <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-bold tracking-[0.2em] text-gold sm:text-sm">
+          <span className="h-2 w-2 rounded-full bg-gold" />
+          HAVE A PROJECT IN MIND?
+        </span>
+
+        <h2 className="mx-auto mt-7 max-w-3xl font-display text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
+          Let's Build Your
+          <span className="block text-gold">Website Together.</span>
+        </h2>
+
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-neutral-300 sm:text-base">
+          Have an idea for your business or next project?
+          Let's discuss your goals and create a professional online presence.
+        </p>
+
+        <a
+          href="#contact"
+          className="mt-8 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-1 hover:bg-gold2 hover:shadow-[0_10px_35px_rgba(212,175,55,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+        >
+          Let's Talk About Your Project
+          <ArrowUpRight size={19} />
+        </a>
+
+        <p className="mt-6 text-xs font-medium tracking-wide text-neutral-400 sm:text-sm">
+          WEB FORIA · Turning Ideas Into Digital Experiences
+        </p>
       </div>
     </section>
   )
@@ -465,9 +593,11 @@ export default function App() {
         <About />
         <Services />
         <Process />
+        <WhyChoose />
         <Skills />
         <Projects />
         <FAQ />
+        <FinalCTA />
         <Contact />
       </main>
 
@@ -475,6 +605,3 @@ export default function App() {
     </>
   )
 }
-
-
- 
