@@ -5,7 +5,10 @@ import { socials } from './Hero'
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-gold/20 bg-[#080808] px-5 py-12">
+    <footer
+      aria-label="Website footer"
+      className="relative overflow-hidden border-t border-gold/20 bg-[#080808] px-5 py-12"
+    >
 
       {/* Background Glow */}
       <div
@@ -24,7 +27,10 @@ export default function Footer() {
               aria-label="WEB FORIA - Back to home"
               className="inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
             >
-              <span className="rounded-xl bg-gold p-2 text-black">
+              <span
+                aria-hidden="true"
+                className="rounded-xl bg-gold p-2 text-black"
+              >
                 <Code2 size={22} />
               </span>
 
@@ -46,13 +52,16 @@ export default function Footer() {
             </p>
 
             <div className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-gold">
-              <Sparkles size={15} />
+              <Sparkles size={15} aria-hidden="true" />
               Creative Web Experiences
             </div>
           </div>
 
           {/* Navigation */}
-          <div className="text-center">
+          <nav
+            aria-label="Footer navigation"
+            className="text-center"
+          >
             <h3 className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-white">
               Quick Links
             </h3>
@@ -69,7 +78,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Social Links */}
           <div className="text-center md:text-right">
@@ -77,26 +86,34 @@ export default function Footer() {
               Connect With Me
             </h3>
 
-            <div className="flex justify-center gap-3 md:justify-end">
+            <div
+              role="group"
+              aria-label="Social media and navigation links"
+              className="flex justify-center gap-3 md:justify-end"
+            >
               {socials.map(([Icon, name, href]) => (
                 <a
                   key={name}
                   href={href}
                   target={name === 'GitHub' ? '_blank' : undefined}
                   rel={name === 'GitHub' ? 'noopener noreferrer' : undefined}
-                  aria-label={name}
-                  className="rounded-xl border border-white/15 bg-white/5 p-3 text-white/80 transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:bg-gold/10 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  aria-label={
+                    name === 'GitHub'
+                      ? 'Visit WEB FORIA on GitHub (opens in a new tab)'
+                      : `Contact WEB FORIA by ${name}`
+                  }
+                  className="rounded-xl border border-white/15 bg-white/5 p-3 text-white/80 transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-gold/50 hover:bg-gold/10 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
-                  <Icon size={19} />
+                  <Icon size={19} aria-hidden="true" />
                 </a>
               ))}
 
               <a
                 href="#home"
                 aria-label="Back to top"
-                className="rounded-xl bg-gold p-3 text-black transition-all duration-300 hover:-translate-y-1 hover:bg-gold2 hover:shadow-lg hover:shadow-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                className="rounded-xl bg-gold p-3 text-black transition-all duration-300 motion-safe:hover:-translate-y-1 hover:bg-gold2 hover:shadow-lg hover:shadow-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
               >
-                <ArrowUp size={19} />
+                <ArrowUp size={19} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -111,7 +128,11 @@ export default function Footer() {
             </p>
 
             <p className="text-sm text-white/60">
-              Designed with <span className="font-semibold text-gold">Creativity</span> & Code.
+              Designed with{' '}
+              <span className="font-semibold text-gold">
+                Creativity
+              </span>{' '}
+              & Code.
             </p>
           </div>
         </div>
