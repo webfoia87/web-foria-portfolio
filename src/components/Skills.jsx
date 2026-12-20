@@ -1,5 +1,4 @@
 
-
 import {
   Code2,
   Palette,
@@ -53,26 +52,42 @@ export default function Skills() {
   return (
     <section
       id="skills"
+      aria-labelledby="skills-heading"
       className="relative overflow-hidden bg-navy px-5 py-24 sm:py-28"
     >
       {/* Background Glow */}
-      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-gold/5 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-gold/5 blur-[100px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-gold/5 blur-[100px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-gold/5 blur-[100px]"
+      />
 
       <div className="relative mx-auto max-w-6xl">
 
         {/* Section Heading */}
         <div className="reveal mb-14 text-center sm:mb-16">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-5 py-2 text-xs font-bold tracking-[0.2em] text-gold">
-            <Sparkles size={15} />
+            <Sparkles size={15} aria-hidden="true" />
             MY EXPERTISE
           </span>
 
-          <h2 className="mt-6 font-display text-4xl font-bold text-white sm:text-5xl">
-            Skills & <span className="text-gold drop-shadow-[0_0_15px_rgba(212,175,55,0.2)]">Technologies</span>
+          <h2
+            id="skills-heading"
+            className="mt-6 font-display text-4xl font-bold text-white sm:text-5xl"
+          >
+            Skills &{' '}
+            <span className="text-gold drop-shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+              Technologies
+            </span>
           </h2>
 
-          <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-gold" />
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-5 h-1 w-20 rounded-full bg-gold"
+          />
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
             Technologies and tools I use to create modern,
@@ -87,21 +102,27 @@ export default function Skills() {
             const Icon = category.icon
 
             return (
-              <div
+              <article
                 key={category.title}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-card p-6 shadow-xl shadow-black/20 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50 hover:shadow-2xl hover:shadow-gold/10 sm:p-7"
+                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-card p-6 shadow-xl shadow-black/20 transition-all duration-500 motion-safe:hover:-translate-y-2 hover:border-gold/50 hover:shadow-2xl hover:shadow-gold/10 sm:p-7"
               >
 
                 {/* Card Top Glow */}
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent opacity-0 transition duration-500 group-hover:opacity-100"
+                />
 
                 {/* Card Header */}
                 <div className="mb-7 flex items-center justify-between">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-gold/20 bg-gold/10 text-gold transition-all duration-500 group-hover:rotate-6 group-hover:bg-gold group-hover:text-black">
-                    <Icon size={30} />
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-gold/20 bg-gold/10 text-gold transition-all duration-500 motion-safe:group-hover:rotate-6 group-hover:bg-gold group-hover:text-black">
+                    <Icon size={30} aria-hidden="true" />
                   </div>
 
-                  <span className="font-display text-4xl font-bold text-white/10 transition group-hover:text-gold/30">
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-4xl font-bold text-white/10 transition group-hover:text-gold/30"
+                  >
                     0{index + 1}
                   </span>
                 </div>
@@ -115,15 +136,18 @@ export default function Skills() {
                   {category.subtitle}
                 </p>
 
-                <div className="my-7 h-px bg-gradient-to-r from-gold/30 via-white/10 to-transparent" />
+                <div
+                  aria-hidden="true"
+                  className="my-7 h-px bg-gradient-to-r from-gold/30 via-white/10 to-transparent"
+                />
 
                 {/* Skill Tags */}
-                <div className="flex flex-wrap gap-3">
+                <ul className="flex flex-wrap gap-3">
                   {category.skills.map((skill) => {
                     const SkillIcon = skill.icon
 
                     return (
-                      <span
+                      <li
                         key={skill.name}
                         className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 px-3 py-2.5 text-sm font-medium text-white/85 transition-all duration-300 hover:border-gold/50 hover:bg-gold/10 hover:text-gold"
                       >
@@ -135,30 +159,33 @@ export default function Skills() {
                             width="18"
                             height="18"
                             loading="lazy"
+                            decoding="async"
                             className="h-[18px] w-[18px] shrink-0 object-contain"
                           />
                         ) : (
                           <SkillIcon
                             size={17}
                             className="shrink-0 text-gold"
+                            aria-hidden="true"
                           />
                         )}
 
                         {skill.name}
-                      </span>
+                      </li>
                     )
                   })}
-                </div>
+                </ul>
 
                 {/* Bottom Arrow */}
                 <div className="mt-auto flex justify-end pt-8">
                   <ArrowUpRight
                     size={20}
+                    aria-hidden="true"
                     className="text-white/20 transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-gold"
                   />
                 </div>
 
-              </div>
+              </article>
             )
           })}
 
@@ -167,10 +194,11 @@ export default function Skills() {
         {/* Bottom Message */}
         <div className="reveal mt-14 text-center">
           <div className="inline-flex items-center gap-3 rounded-full border border-gold/20 bg-gold/5 px-6 py-3">
-            <Sparkles size={17} className="text-gold" />
+            <Sparkles size={17} className="text-gold" aria-hidden="true" />
 
             <p className="text-sm font-medium text-white/80">
-              Always learning. <span className="text-gold">Always improving.</span>
+              Always learning.{' '}
+              <span className="text-gold">Always improving.</span>
             </p>
           </div>
         </div>
