@@ -3,8 +3,8 @@ export const projects = [
   {
     id: 'business',
     title: 'WebNova Business Agency',
-    desktop: '/images/business-desktop.jpeg',
-    mobile: '/images/business-mobile.jpeg',
+    desktop: '/images/business-desktop.webp',
+    mobile: '/images/business-mobile.webp',
     live: '',
     github: '',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS'],
@@ -37,8 +37,8 @@ export const projects = [
   {
     id: 'restaurant',
     title: 'Food Haven Restaurant',
-    desktop: '/images/restaurant-desktop.jpeg',
-    mobile: '/images/restaurant-mobile.jpeg',
+    desktop: '/images/restaurant-desktop.webp',
+    mobile: '/images/restaurant-mobile.webp',
     live: '',
     github: '',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'React.js'],
@@ -71,8 +71,8 @@ export const projects = [
   {
     id: 'ecommerce',
     title: 'StyleCart Online Store',
-    desktop: '/images/ecommerce-desktop.jpeg',
-    mobile: '/images/ecommerce-mobile.jpeg',
+    desktop: '/images/ecommerce-desktop.webp',
+    mobile: '/images/ecommerce-mobile.webp',
     live: '',
     github: '',
     tech: ['React.js', 'JavaScript', 'Tailwind CSS', 'HTML5'],
