@@ -3,6 +3,8 @@ import FloatingBubbles from './FloatingBubbles'
 import {
   Github,
   Mail,
+  Instagram,
+  Linkedin,
   ArrowDown,
   Sparkles,
   Code2
@@ -10,6 +12,8 @@ import {
 
 export const socials = [
   [Github, 'GitHub', 'https://github.com/webfoia87'],
+  [Instagram, 'Instagram', 'https://www.instagram.com/webforia87/'],
+  [Linkedin, 'LinkedIn', 'https://www.linkedin.com/in/jasim-ali-595862457/'],
   [Mail, 'Email', 'mailto:webvyra87@gmail.com']
 ]
 
@@ -133,18 +137,26 @@ export default function Hero() {
             aria-label="Social and email links"
             className="mt-9 flex items-center gap-4"
           >
-            {socials.map(([Icon, name, link]) => (
-              <a
-                key={name}
-                href={link}
-                aria-label={name}
-                target={name === 'GitHub' ? '_blank' : undefined}
-                rel={name === 'GitHub' ? 'noopener noreferrer' : undefined}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 backdrop-blur-md transition duration-300 motion-safe:hover:-translate-y-1 hover:border-gold hover:text-gold hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-              >
-                <Icon size={19} aria-hidden="true" />
-              </a>
-            ))}
+            {socials.map(([Icon, name, link]) => {
+              const external = ['GitHub', 'Instagram', 'LinkedIn'].includes(name)
+
+              return (
+                <a
+                  key={name}
+                  href={link}
+                  aria-label={
+                    external
+                      ? `Visit WEB FORIA on ${name} (opens in a new tab)`
+                      : 'Send an email to WEB FORIA'
+                  }
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 backdrop-blur-md transition duration-300 motion-safe:hover:-translate-y-1 hover:border-gold hover:text-gold hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                >
+                  <Icon size={19} aria-hidden="true" />
+                </a>
+              )
+            })}
           </div>
 
         </div>
