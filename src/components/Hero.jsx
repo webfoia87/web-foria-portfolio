@@ -49,12 +49,13 @@ export default function Hero() {
 
             <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-gold shadow-md shadow-gold/20">
               <img
-                src="/images/jasim-profile.jpg"
+                src="/images/jasim-profile.webp"
                 alt="Jasim Ali"
                 width="48"
                 height="48"
                 className="h-full w-full object-cover"
                 loading="eager"
+                decoding="async"
               />
             </div>
 
@@ -75,7 +76,6 @@ export default function Hero() {
             WELCOME TO WEB FORIA
           </div>
 
-          {/* Client-Focused Headline */}
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.12] tracking-tight text-white">
             Websites That Help
 
