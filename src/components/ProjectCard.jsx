@@ -13,7 +13,7 @@ export default function ProjectCard({ p, onOpen }) {
     !p.github.includes('placeholder')
 
   return (
-    <article className="reveal group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-card transition-all duration-500 hover:-translate-y-2 hover:border-gold/60 hover:shadow-[0_20px_60px_rgba(212,175,55,0.12)]">
+    <article className="reveal group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-card transition-all duration-500 motion-safe:hover:-translate-y-2 hover:border-gold/60 hover:shadow-[0_20px_60px_rgba(212,175,55,0.12)]">
 
       {/* Project Screenshots */}
       <div className="relative overflow-hidden bg-[#101010] p-4 sm:p-5">
@@ -33,14 +33,19 @@ export default function ProjectCard({ p, onOpen }) {
           {p.desktop ? (
             <img
               src={p.desktop}
-              alt={`${p.title} desktop website preview`}
+              alt={`${p.title} desktop website screenshot`}
               loading="lazy"
+              decoding="async"
               width="1200"
               height="675"
-              className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="aspect-video w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
             />
           ) : (
-            <div className="flex aspect-video items-center justify-center text-sm text-neutral-400">
+            <div
+              className="flex aspect-video items-center justify-center text-sm text-white/70"
+              role="img"
+              aria-label={`${p.title} project image unavailable`}
+            >
               Project image unavailable
             </div>
           )}
@@ -48,11 +53,15 @@ export default function ProjectCard({ p, onOpen }) {
 
         {/* Mobile Screenshot */}
         {p.mobile && (
-          <div className="absolute bottom-5 right-5 w-[62px] overflow-hidden rounded-xl border-2 border-gold/70 bg-black shadow-[0_8px_30px_rgba(0,0,0,0.8)] transition-all duration-500 group-hover:-translate-y-2 sm:bottom-6 sm:right-6 sm:w-[76px]">
+          <div
+            aria-hidden="true"
+            className="absolute bottom-5 right-5 w-[62px] overflow-hidden rounded-xl border-2 border-gold/70 bg-black shadow-[0_8px_30px_rgba(0,0,0,0.8)] transition-all duration-500 motion-safe:group-hover:-translate-y-2 sm:bottom-6 sm:right-6 sm:w-[76px]"
+          >
             <img
               src={p.mobile}
-              alt={`${p.title} mobile website preview`}
+              alt=""
               loading="lazy"
+              decoding="async"
               width="400"
               height="800"
               className="w-full"
@@ -65,11 +74,12 @@ export default function ProjectCard({ p, onOpen }) {
           <button
             type="button"
             onClick={() => onOpen?.(p)}
+            aria-label={`View details for ${p.title}`}
             className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-bold text-black shadow-lg shadow-gold/20 transition hover:scale-105 hover:bg-gold2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
           >
-            <Eye size={17} />
+            <Eye size={17} aria-hidden="true" />
             View Project
-            <ArrowUpRight size={17} />
+            <ArrowUpRight size={17} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -102,16 +112,16 @@ export default function ProjectCard({ p, onOpen }) {
               Technologies Used
             </p>
 
-            <div className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-2" aria-label={`Technologies used in ${p.title}`}>
               {p.tech.map((t) => (
-                <span
+                <li
                   key={t}
                   className="rounded-full border border-gold/20 bg-gold/5 px-3 py-2 text-xs font-semibold text-gold transition-colors duration-300 hover:border-gold/50 hover:bg-gold/10"
                 >
                   {t}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
 
@@ -123,9 +133,10 @@ export default function ProjectCard({ p, onOpen }) {
               href={p.live}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`Open live demo of ${p.title} in a new tab`}
               className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-3 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold2 hover:shadow-lg hover:shadow-gold/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
             >
-              <ExternalLink size={15} />
+              <ExternalLink size={15} aria-hidden="true" />
               Live Demo
             </a>
           )}
@@ -135,9 +146,10 @@ export default function ProjectCard({ p, onOpen }) {
               href={p.github}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`View source code for ${p.title} on GitHub in a new tab`}
               className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-3 text-sm font-semibold text-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-4"
             >
-              <Github size={15} />
+              <Github size={15} aria-hidden="true" />
               Source Code
             </a>
           )}
@@ -145,10 +157,11 @@ export default function ProjectCard({ p, onOpen }) {
           <button
             type="button"
             onClick={() => onOpen?.(p)}
+            aria-label={`Read more about ${p.title}`}
             className="inline-flex items-center gap-1 rounded-full px-3 py-3 text-sm font-semibold text-gold transition-all duration-300 hover:bg-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
           >
             Details
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={15} aria-hidden="true" />
           </button>
 
         </div>
