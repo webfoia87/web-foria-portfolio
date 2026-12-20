@@ -38,11 +38,12 @@ export default function About() {
 
             <div className="relative mx-auto w-64 overflow-hidden rounded-3xl border border-gold/40 shadow-xl shadow-gold/10 md:w-full">
               <img
-                src="/images/jasim-profile.jpg"
+                src="/images/jasim-profile.webp"
                 alt="Jasim Ali - WEB FORIA Web Developer"
                 width="320"
                 height="320"
                 loading="lazy"
+                decoding="async"
                 className="aspect-square w-full object-cover transition duration-700 hover:scale-105"
               />
             </div>
