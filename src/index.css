@@ -41,6 +41,8 @@ body {
   color: #080808;
 }
 
+/* Keyboard Focus Accessibility */
+
 :focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
@@ -76,7 +78,7 @@ small {
   line-height: 1.6;
 }
 
-/* Better Link Accessibility */
+/* Better Link and Button Accessibility */
 
 a {
   -webkit-tap-highlight-color: transparent;
@@ -86,6 +88,11 @@ button {
   font: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 /* Reveal Animation */
@@ -204,7 +211,7 @@ button {
   }
 }
 
-/* Accessibility */
+/* Reduced Motion Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -215,6 +222,10 @@ button {
     scroll-behavior: auto !important;
   }
 
+  html {
+    scroll-behavior: auto;
+  }
+
   .reveal {
     opacity: 1;
     transform: none;
@@ -222,5 +233,19 @@ button {
 
   .floating-bubble {
     display: none;
+  }
+}
+
+/* High Contrast / Windows Accessibility */
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  button,
+  a {
+    forced-color-adjust: auto;
   }
 }
