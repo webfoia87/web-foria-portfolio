@@ -17,6 +17,7 @@ export default function Hero() {
   return (
     <section
       id="home"
+      aria-labelledby="hero-heading"
       className="relative isolate flex min-h-screen items-center overflow-hidden bg-gradient-to-br from-ink via-navy to-ink px-5 pb-16 pt-28"
     >
       {/* Background Effects */}
@@ -50,7 +51,7 @@ export default function Hero() {
             <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-gold shadow-md shadow-gold/20">
               <img
                 src="/images/jasim-profile.webp"
-                alt="Jasim Ali"
+                alt="Portrait of Jasim Ali"
                 width="48"
                 height="48"
                 className="h-full w-full object-cover"
@@ -68,15 +69,22 @@ export default function Hero() {
               </p>
             </div>
 
-            <Sparkles size={17} className="ml-1 text-gold" />
+            <Sparkles
+              size={17}
+              className="ml-1 text-gold"
+              aria-hidden="true"
+            />
           </div>
 
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-sm font-semibold text-gold shadow-[0_0_25px_rgba(212,175,55,0.10)]">
-            <Sparkles size={16} />
+            <Sparkles size={16} aria-hidden="true" />
             WELCOME TO WEB FORIA
           </div>
 
-          <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.12] tracking-tight text-white">
+          <h1
+            id="hero-heading"
+            className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[1.12] tracking-tight text-white"
+          >
             Websites That Help
 
             <span className="mt-2 block bg-gradient-to-r from-gold via-yellow-100 to-gold bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(212,175,55,0.25)]">
@@ -100,18 +108,19 @@ export default function Hero() {
 
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold to-yellow-200 px-7 py-3.5 font-bold text-ink shadow-[0_0_25px_rgba(212,175,55,0.25)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_35px_rgba(212,175,55,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold to-yellow-200 px-7 py-3.5 font-bold text-ink shadow-[0_0_25px_rgba(212,175,55,0.25)] transition duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_0_35px_rgba(212,175,55,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               View My Projects
               <ArrowDown
                 size={18}
-                className="transition-transform group-hover:translate-y-1"
+                aria-hidden="true"
+                className="transition-transform motion-safe:group-hover:translate-y-1"
               />
             </a>
 
             <a
               href="#contact"
-              className="rounded-full border border-gold/50 bg-white/5 px-7 py-3.5 font-bold text-gold backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-gold hover:bg-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              className="rounded-full border border-gold/50 bg-white/5 px-7 py-3.5 font-bold text-gold backdrop-blur-md transition duration-300 motion-safe:hover:-translate-y-1 hover:border-gold hover:bg-gold/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               Contact Me
             </a>
@@ -119,7 +128,11 @@ export default function Hero() {
           </div>
 
           {/* Social Links */}
-          <div className="mt-9 flex items-center gap-4">
+          <div
+            role="group"
+            aria-label="Social and email links"
+            className="mt-9 flex items-center gap-4"
+          >
             {socials.map(([Icon, name, link]) => (
               <a
                 key={name}
@@ -127,24 +140,24 @@ export default function Hero() {
                 aria-label={name}
                 target={name === 'GitHub' ? '_blank' : undefined}
                 rel={name === 'GitHub' ? 'noopener noreferrer' : undefined}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 backdrop-blur-md transition duration-300 motion-safe:hover:-translate-y-1 hover:border-gold hover:text-gold hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
-                <Icon size={19} />
+                <Icon size={19} aria-hidden="true" />
               </a>
             ))}
           </div>
 
         </div>
 
-        {/* Right Code Card */}
-        <div className="reveal relative z-10 mx-auto w-full max-w-md [perspective:1200px]">
+        {/* Decorative Code Card */}
+        <div
+          aria-hidden="true"
+          className="reveal relative z-10 mx-auto w-full max-w-md [perspective:1200px]"
+        >
 
-          <div
-            aria-hidden="true"
-            className="absolute -inset-5 rounded-[2rem] bg-gradient-to-r from-gold/15 via-transparent to-gold/10 blur-2xl"
-          />
+          <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-r from-gold/15 via-transparent to-gold/10 blur-2xl" />
 
-          <div className="relative overflow-hidden rounded-3xl border border-gold/25 bg-[#111111]/95 shadow-[0_0_50px_rgba(212,175,55,0.12)] backdrop-blur-xl [transform:rotate(1.5deg)] transition-all duration-500 ease-out hover:[transform:rotate(0deg)] hover:border-gold/50 hover:shadow-[0_0_60px_rgba(212,175,55,0.18)]">
+          <div className="relative overflow-hidden rounded-3xl border border-gold/25 bg-[#111111]/95 shadow-[0_0_50px_rgba(212,175,55,0.12)] backdrop-blur-xl [transform:rotate(1.5deg)] transition-all duration-500 ease-out motion-safe:hover:[transform:rotate(0deg)] hover:border-gold/50 hover:shadow-[0_0_60px_rgba(212,175,55,0.18)]">
 
             {/* Card Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
