@@ -109,7 +109,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-5 xl:gap-7 md:flex">
+        <div className="hidden items-center gap-5 xl:gap-7 lg:flex">
           <ul className="flex items-center gap-5 xl:gap-7">
             {links.map(link => {
               const section = link.toLowerCase()
@@ -152,11 +152,11 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile and Tablet Menu Button */}
         <button
           type="button"
-          className="rounded-xl border border-gold/30 bg-gold/5 p-2.5 text-gold transition-all duration-300 hover:border-gold hover:bg-gold/15 hover:shadow-lg hover:shadow-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold md:hidden"
-          onClick={() => setOpen(!open)}
+          className="rounded-xl border border-gold/30 bg-gold/5 p-2.5 text-gold transition-all duration-300 hover:border-gold hover:bg-gold/15 hover:shadow-lg hover:shadow-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
+          onClick={() => setOpen(current => !current)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -168,18 +168,18 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Navigation */}
+      {/* Mobile and Tablet Navigation */}
       <div
         id="mobile-navigation"
-        className={`overflow-hidden border-t border-gold/10 bg-ink/98 backdrop-blur-2xl transition-all duration-300 md:hidden ${
+        className={`overflow-x-hidden overflow-y-auto overscroll-contain border-t border-gold/10 bg-ink/98 backdrop-blur-2xl transition-all duration-300 lg:hidden ${
           open
-            ? 'max-h-[650px] border-gold/20 opacity-100'
-            : 'max-h-0 border-transparent opacity-0'
+            ? 'max-h-[calc(100dvh-5rem)] border-gold/20 opacity-100'
+            : 'pointer-events-none max-h-0 border-transparent opacity-0'
         }`}
         aria-hidden={!open}
         inert={!open}
       >
-        <ul className="mx-auto max-h-[65vh] max-w-6xl overflow-y-auto px-5 py-2">
+        <ul className="mx-auto max-w-6xl px-5 py-2">
           {links.map((link, index) => {
             const section = link.toLowerCase()
             const isActive = activeSection === section
@@ -213,7 +213,7 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Mobile Hire Me Button */}
+        {/* Mobile and Tablet Hire Me Button */}
         <div className="mx-auto max-w-6xl px-5 pb-5 pt-3">
           <a
             href="#contact"
