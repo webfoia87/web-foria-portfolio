@@ -4,9 +4,14 @@ import { Mail, MessageCircle, Send } from 'lucide-react'
 
 const empty = { name: '', email: '', subject: '', message: '' }
 
+const FORM_ENDPOINT = 'https://formspree.io/f/xwlbrpzg'
+
 export default function Contact() {
   const [f, setF] = useState(empty)
   const [err, setErr] = useState({})
+  const [sending, setSending] = useState(false)
+  const [success, setSuccess] = useState('')
+  const [submitError, setSubmitError] = useState('')
 
   const validate = () => {
     const e = {}
@@ -30,18 +35,55 @@ export default function Contact() {
     return e
   }
 
-  const submit = ev => {
+  const submit = async ev => {
     ev.preventDefault()
+
+    setSuccess('')
+    setSubmitError('')
 
     const errors = validate()
     setErr(errors)
 
     if (Object.keys(errors).length) return
 
-    const body = `Name: ${f.name}\nEmail: ${f.email}\n\n${f.message}`
-    const mailto = `mailto:webvyra87@gmail.com?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(body)}`
+    const formData = new FormData(ev.currentTarget)
 
-    window.location.href = mailto
+    setSending(true)
+
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json'
+        }
+      })
+
+      const result = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        const message = result.errors
+          ?.map(error => error.message)
+          .join(' ')
+
+        throw new Error(
+          message || 'Message could not be sent. Please try again.'
+        )
+      }
+
+      setF(empty)
+      setErr({})
+      setSuccess(
+        'Thank you! Your message has been sent successfully.'
+      )
+    } catch (error) {
+      setSubmitError(
+        error.message ||
+        'Something went wrong. Please try again or contact me on WhatsApp.'
+      )
+    } finally {
+      setSending(false)
+    }
   }
 
   const fld = (k, label, el = 'input') => {
@@ -69,10 +111,13 @@ export default function Contact() {
                 ? 'email'
                 : undefined
           }
+          required
           value={f[k]}
           onChange={e => {
             setF({ ...f, [k]: e.target.value })
-            if (err[k]) setErr({ ...err, [k]: '' })
+            if (err[k]) {
+              setErr({ ...err, [k]: '' })
+            }
           }}
           aria-invalid={Boolean(err[k])}
           aria-describedby={err[k] ? errorId : undefined}
@@ -128,7 +173,7 @@ export default function Contact() {
               href="https://wa.me/923125052877"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat with WEB FORIA on WhatsApp (opens in a new tab)"
+              aria-label="Chat with WEB FORIA on WhatsApp"
               className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-5 py-3 font-semibold text-gold transition motion-safe:hover:bg-gold motion-safe:hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-navy"
             >
               <MessageCircle size={19} aria-hidden="true" />
@@ -150,12 +195,33 @@ export default function Contact() {
           {fld('subject', 'Subject')}
           {fld('message', 'Message', 'textarea')}
 
+          {success && (
+            <p
+              role="status"
+              aria-live="polite"
+              className="rounded-xl border border-green-500/30 bg-green-500/10 p-3 text-sm text-green-400"
+            >
+              {success}
+            </p>
+          )}
+
+          {submitError && (
+            <p
+              role="alert"
+              className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400"
+            >
+              {submitError}
+            </p>
+          )}
+
           <button
             type="submit"
-            className="flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-black transition motion-safe:hover:bg-gold2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-card"
+            disabled={sending}
+            aria-busy={sending}
+            className="flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-black transition motion-safe:hover:bg-gold2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Send size={18} aria-hidden="true" />
-            Send Message
+            {sending ? 'Sending...' : 'Send Message'}
           </button>
         </form>
 
