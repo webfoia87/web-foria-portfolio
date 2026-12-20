@@ -10,47 +10,102 @@ export default function Contact() {
 
   const validate = () => {
     const e = {}
-    if (f.name.trim().length < 2) e.name = 'Enter your name.'
-    if (!/^\S+@\S+\.\S+$/.test(f.email)) e.email = 'Enter a valid email address.'
-    if (f.subject.trim().length < 3) e.subject = 'Enter a subject.'
-    if (f.message.trim().length < 10) e.message = 'Message must be at least 10 characters.'
+
+    if (f.name.trim().length < 2) {
+      e.name = 'Enter your name.'
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) {
+      e.email = 'Enter a valid email address.'
+    }
+
+    if (f.subject.trim().length < 3) {
+      e.subject = 'Enter a subject.'
+    }
+
+    if (f.message.trim().length < 10) {
+      e.message = 'Message must be at least 10 characters.'
+    }
+
     return e
   }
 
   const submit = ev => {
     ev.preventDefault()
+
     const errors = validate()
     setErr(errors)
+
     if (Object.keys(errors).length) return
 
     const body = `Name: ${f.name}\nEmail: ${f.email}\n\n${f.message}`
     const mailto = `mailto:webvyra87@gmail.com?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(body)}`
+
     window.location.href = mailto
   }
 
   const fld = (k, label, el = 'input') => {
     const C = el
+    const id = `contact-${k}`
+    const errorId = `${id}-error`
+
     return (
-      <label className="block text-sm text-white">
-        {label}
+      <div>
+        <label
+          htmlFor={id}
+          className="block text-sm font-medium text-white"
+        >
+          {label}
+        </label>
+
         <C
+          id={id}
           name={k}
+          type={el === 'input' && k === 'email' ? 'email' : undefined}
+          autoComplete={
+            k === 'name'
+              ? 'name'
+              : k === 'email'
+                ? 'email'
+                : undefined
+          }
           value={f[k]}
-          onChange={e => setF({ ...f, [k]: e.target.value })}
-          className="mt-2 w-full rounded-xl border border-white/15 bg-ink px-4 py-3 text-white outline-none transition focus:border-gold"
+          onChange={e => {
+            setF({ ...f, [k]: e.target.value })
+            if (err[k]) setErr({ ...err, [k]: '' })
+          }}
+          aria-invalid={Boolean(err[k])}
+          aria-describedby={err[k] ? errorId : undefined}
+          className="mt-2 w-full rounded-xl border border-white/15 bg-ink px-4 py-3 text-white outline-none transition focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold/40"
           rows={el === 'textarea' ? 5 : undefined}
         />
-        {err[k] && <span className="text-xs text-red-400">{err[k]}</span>}
-      </label>
+
+        {err[k] && (
+          <p
+            id={errorId}
+            role="alert"
+            className="mt-2 text-sm text-red-400"
+          >
+            {err[k]}
+          </p>
+        )}
+      </div>
     )
   }
 
   return (
-    <section id="contact" className="bg-navy px-5 py-24">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="bg-navy px-5 py-24"
+    >
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
 
         <div className="reveal">
-          <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+          <h2
+            id="contact-heading"
+            className="font-display text-3xl font-bold text-white sm:text-4xl"
+          >
             Let's Work Together
           </h2>
 
@@ -62,9 +117,10 @@ export default function Contact() {
 
             <a
               href="mailto:webvyra87@gmail.com"
-              className="flex items-center gap-3 text-white/80 transition hover:text-gold"
+              aria-label="Send an email to WEB FORIA"
+              className="flex items-center gap-3 text-white/80 transition hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-navy"
             >
-              <Mail className="text-gold" />
+              <Mail className="text-gold" aria-hidden="true" />
               <span>webvyra87@gmail.com</span>
             </a>
 
@@ -72,11 +128,12 @@ export default function Contact() {
               href="https://wa.me/923125052877"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-5 py-3 font-semibold text-gold transition hover:bg-gold hover:text-black"
+              aria-label="Chat with WEB FORIA on WhatsApp (opens in a new tab)"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-5 py-3 font-semibold text-gold transition motion-safe:hover:bg-gold motion-safe:hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-navy"
             >
-              <MessageCircle size={19} />
+              <MessageCircle size={19} aria-hidden="true" />
               Chat on WhatsApp
-              <Send size={15} />
+              <Send size={15} aria-hidden="true" />
             </a>
 
           </div>
@@ -85,6 +142,7 @@ export default function Contact() {
         <form
           onSubmit={submit}
           noValidate
+          aria-label="Contact form"
           className="reveal space-y-4 rounded-2xl border border-white/10 bg-card p-6"
         >
           {fld('name', 'Name')}
@@ -94,9 +152,9 @@ export default function Contact() {
 
           <button
             type="submit"
-            className="flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-black transition hover:bg-gold2"
+            className="flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-black transition motion-safe:hover:bg-gold2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-card"
           >
-            <Send size={18} />
+            <Send size={18} aria-hidden="true" />
             Send Message
           </button>
         </form>
